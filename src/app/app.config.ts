@@ -7,8 +7,6 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    // Active HttpClient dans toute l'application.
-    // Sans cette ligne, injecter HttpClient dans un service leve une erreur.
     provideHttpClient(),
   ],
 };
