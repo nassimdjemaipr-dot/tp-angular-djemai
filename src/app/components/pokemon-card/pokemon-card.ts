@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Pokemon } from '../../models/pokemon.model';
 
 @Component({
@@ -9,4 +9,9 @@ import { Pokemon } from '../../models/pokemon.model';
 })
 export class PokemonCard {
   pokemon = input.required<Pokemon>();
+  pokemonSelected = output<number>();
+
+  onSelect(): void {
+    this.pokemonSelected.emit(this.pokemon().id);
+  }
 }

@@ -1,0 +1,127 @@
+.detail {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+.detail__back {
+  margin-bottom: 1.8rem;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1b1f2a;
+  background: #ffffff;
+  border: 1px solid #e0e3e8;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.detail__back:hover {
+  color: #dc0a2d;
+  border-color: #dc0a2d;
+}
+
+.detail__state {
+  padding: 3rem 0;
+  text-align: center;
+  color: #6b7280;
+}
+
+.detail__state--error {
+  color: #b3261e;
+}
+
+.detail__header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #ebedf0;
+  border-radius: 14px;
+}
+
+.detail__image {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  background: radial-gradient(circle at 50% 55%, #f1f3f7 0%, #f8f9fb 70%);
+  border-radius: 50%;
+}
+
+.detail__name {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.detail__number {
+  margin: 0.2rem 0 0.9rem;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.78rem;
+  color: #a0a6b0;
+}
+
+.detail__types {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.detail__type {
+  padding: 0.28rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #ffffff;
+  background: #6b7280;
+  border-radius: 12px;
+}
+
+.detail__section-title {
+  margin: 2rem 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.detail__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: 110px 1fr 42px;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.stat__name {
+  font-size: 0.82rem;
+  text-transform: capitalize;
+  color: #4b5563;
+}
+
+.stat__value {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.82rem;
+  text-align: right;
+  color: #1b1f2a;
+}
+
+.stat-bar-bg {
+  height: 9px;
+  background: #e9ebef;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  background: #dc0a2d;
+  border-radius: 5px;
+}

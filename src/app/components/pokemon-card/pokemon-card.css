@@ -40,3 +40,7 @@
   text-transform: capitalize;
   color: #1b1f2a;
 }
+
+.card {
+  cursor: pointer;
+}
