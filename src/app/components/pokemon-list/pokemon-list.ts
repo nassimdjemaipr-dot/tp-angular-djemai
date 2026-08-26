@@ -17,6 +17,8 @@ export class PokemonList implements OnInit, OnDestroy {
 
   readonly pokemons = signal<Pokemon[]>([]);
   readonly searchTerm = signal('');
+  readonly isLoading = signal(true);
+  readonly errorMessage = signal('');
 
   readonly filteredPokemons = computed(() => {
     const term = this.searchTerm().toLowerCase().trim();
@@ -29,11 +31,7 @@ export class PokemonList implements OnInit, OnDestroy {
   });
 
   ngOnInit(): void {
-    this.subscriptions.add(
-      this.pokemonService.getPokemonList().subscribe((pokemons) => {
-        this.pokemons.set(pokemons);
-      }),
-    );
+    this.loadPokemons();
 
     this.subscriptions.add(
       this.searchInput$
@@ -48,5 +46,29 @@ export class PokemonList implements OnInit, OnDestroy {
 
   onSearchChange(value: string): void {
     this.searchInput$.next(value);
+  }
+
+  retry(): void {
+    this.loadPokemons();
+  }
+
+  private loadPokemons(): void {
+    this.isLoading.set(true);
+    this.errorMessage.set('');
+
+    this.subscriptions.add(
+      this.pokemonService.getPokemonList().subscribe({
+        next: (pokemons) => {
+          this.pokemons.set(pokemons);
+          this.isLoading.set(false);
+        },
+        error: () => {
+          this.errorMessage.set(
+            "Impossible de contacter PokeAPI. Verifiez votre connexion puis reessayez.",
+          );
+          this.isLoading.set(false);
+        },
+      }),
+    );
   }
 }

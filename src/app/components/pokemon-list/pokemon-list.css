@@ -59,3 +59,29 @@
   text-align: center;
   color: #6b7280;
 }
+
+.list__state {
+  padding: 3rem 0;
+  text-align: center;
+  color: #6b7280;
+}
+
+.list__state--error {
+  color: #b3261e;
+}
+
+.list__retry {
+  margin-top: 1rem;
+  padding: 0.55rem 1.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #dc0a2d;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.list__retry:hover {
+  background: #b30824;
+}
