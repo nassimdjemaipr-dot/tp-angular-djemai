@@ -1,0 +1,10 @@
+<section class="list">
+  <h1 class="list__title">Pokedex</h1>
+  <p class="list__subtitle">{{ pokemons().length }} Pokemon charges depuis PokeAPI</p>
+
+  <div class="list__grid">
+    @for (pokemon of pokemons(); track pokemon.id) {
+      <app-pokemon-card [pokemon]="pokemon" />
+    }
+  </div>
+</section>
