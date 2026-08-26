@@ -2,9 +2,20 @@
   <h1 class="list__title">Pokedex</h1>
   <p class="list__subtitle">{{ pokemons().length }} Pokemon charges depuis PokeAPI</p>
 
+  <input
+    class="list__search"
+    type="text"
+    placeholder="Rechercher un Pokemon..."
+    (input)="onSearchChange($any($event.target).value)"
+  />
+
   <div class="list__grid">
-    @for (pokemon of pokemons(); track pokemon.id) {
+    @for (pokemon of filteredPokemons(); track pokemon.id) {
       <app-pokemon-card [pokemon]="pokemon" />
     }
   </div>
+
+  @if (filteredPokemons().length === 0) {
+    <p class="list__empty">Aucun Pokemon ne correspond a "{{ searchTerm() }}".</p>
+  }
 </section>
