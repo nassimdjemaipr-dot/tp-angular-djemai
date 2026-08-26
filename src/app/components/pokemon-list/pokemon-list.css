@@ -1,0 +1,35 @@
+.list {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+.list__title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1b1f2a;
+}
+
+.list__title::after {
+  content: '';
+  display: block;
+  width: 52px;
+  height: 4px;
+  margin-top: 0.6rem;
+  background: #dc0a2d;
+  border-radius: 2px;
+}
+
+.list__subtitle {
+  margin: 0.9rem 0 2rem;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.list__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.1rem;
+}
