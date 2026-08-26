@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { Subject, Subscription, debounceTime, distinctUntilChanged } from 'rxjs';
 import { Pokemon } from '../../models/pokemon.model';
 import { PokemonService } from '../../services/pokemon.service';
@@ -12,6 +13,7 @@ import { PokemonCard } from '../pokemon-card/pokemon-card';
 })
 export class PokemonList implements OnInit, OnDestroy {
   private readonly pokemonService = inject(PokemonService);
+  private readonly router = inject(Router);
   private readonly subscriptions = new Subscription();
   private readonly searchInput$ = new Subject<string>();
 
@@ -46,6 +48,10 @@ export class PokemonList implements OnInit, OnDestroy {
 
   onSearchChange(value: string): void {
     this.searchInput$.next(value);
+  }
+
+  onPokemonSelected(id: number): void {
+    this.router.navigate(['/pokemon', id]);
   }
 
   retry(): void {

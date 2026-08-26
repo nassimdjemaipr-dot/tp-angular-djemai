@@ -1,0 +1,37 @@
+<section class="detail">
+  <button type="button" class="detail__back" (click)="goBack()">Retour</button>
+
+  @if (isLoading()) {
+    <p class="detail__state">Chargement...</p>
+  } @else if (errorMessage()) {
+    <p class="detail__state detail__state--error">{{ errorMessage() }}</p>
+  } @else if (pokemon(); as current) {
+    <div class="detail__header">
+      <img class="detail__image" [src]="current.imageUrl" [alt]="current.name" />
+      <div>
+        <h1 class="detail__name">{{ current.name }}</h1>
+        <p class="detail__number">N° {{ current.id }}</p>
+
+        <div class="detail__types">
+          @for (type of current.types; track type) {
+            <span class="detail__type">{{ type }}</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <h2 class="detail__section-title">Statistiques de base</h2>
+
+    <div class="detail__stats">
+      @for (stat of current.stats; track stat.name) {
+        <div class="stat">
+          <span class="stat__name">{{ stat.name }}</span>
+          <div class="stat-bar-bg">
+            <div class="stat-bar-fill" [style.width.%]="statPercentage(stat.value)"></div>
+          </div>
+          <span class="stat__value">{{ stat.value }}</span>
+        </div>
+      }
+    </div>
+  }
+</section>

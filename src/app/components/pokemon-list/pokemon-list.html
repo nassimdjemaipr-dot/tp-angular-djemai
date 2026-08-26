@@ -20,7 +20,7 @@
 
     <div class="list__grid">
       @for (pokemon of filteredPokemons(); track pokemon.id) {
-        <app-pokemon-card [pokemon]="pokemon" />
+        <app-pokemon-card [pokemon]="pokemon" (pokemonSelected)="onPokemonSelected($event)" />
       }
     </div>
 
